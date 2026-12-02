@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""生成案例文档所需图表（中文）→ 课程思政案例/图/*.png"""
+"""生成案例文档所需的统计图/示意图（中文）→ 课程思政案例/图/*.png
+（图1 深州蜜桃合成图、图6 范式截图裁剪、图8—图11 为照片，另行准备）"""
 import os
 import numpy as np
 import matplotlib
@@ -50,7 +51,7 @@ axes[0].text(0.3, 4.4, "固定成本总额不随业务量变化", ha="left", va=
 axes[1].text(9.6, 1.2 * 9.6, "单位变动成本保持不变", ha="right", va="bottom", fontsize=9, color=BLUE)
 axes[2].text(9.6, 2.5 + 0.8 * 9.6, "可用高低点法分解", ha="right", va="bottom", fontsize=9, color=BLUE)
 fig.subplots_adjust(wspace=0.25)
-save(fig, "图2_成本性态的三种类型.png")
+save(fig, "图3_成本性态的三种类型.png")
 
 # ---------- 图2 本量利分析图（教学模拟数据） ----------
 FC, VC, P = 1020.0, 16.1, 22.0
@@ -80,7 +81,7 @@ ax.grid(True, ls=":", alpha=0.5)
 ax.legend(fontsize=9, loc="lower right", frameon=False)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
-save(fig, "图3_本量利分析图.png")
+save(fig, "图4_本量利分析图.png")
 
 # ---------- 图3 不同降本措施下的保本点对比 ----------
 labels = ["基准方案", "A 客货邮\n融合", "B 共同配送\n（邮快合作）", "C 分拣前置\n集包直发", "D 专用\n包装箱", "E 数字化\n路径优化", "A+B+C+E\n组合实施"]
@@ -99,7 +100,7 @@ ax.tick_params(axis="x", labelsize=9.5)
 ax.grid(True, axis="y", ls=":", alpha=0.5)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
-save(fig, "图4_不同降本措施下的保本点对比.png")
+save(fig, "图5_不同降本措施下的保本点对比.png")
 
 # ---------- 图4 农村寄递物流政策脉络 ----------
 events = [
@@ -124,7 +125,7 @@ for yr, txt, side in events:
 ax.set_xlim(2013.2, 2028.2); ax.set_ylim(-2.4, 3.0)
 ax.axis("off")
 ax.set_title("农村寄递物流相关政策脉络（2014—2026年）", fontsize=12.5, fontweight="bold", pad=6)
-save(fig, "图1_农村寄递物流政策脉络.png")
+save(fig, "图2_农村寄递物流政策脉络.png")
 
 # ---------- 图5 “两条线”教学设计路线图 ----------
 stages = ["情境导入", "任务一\n拆账", "任务二\n算账", "任务三\n决策", "总结升华"]
@@ -148,4 +149,4 @@ for i, (s, p_, z) in enumerate(zip(stages, pro, siz)):
         ax.annotate("", xy=(x0 + w + gap - 0.02, 1.12), xytext=(x0 + w + 0.02, 1.12), arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.4))
 ax.text(5.0, 2.33, "同一环节同步推进 · 思政元素由知识分析中自然生成", ha="center", va="center", fontsize=9.2, color=GRAY, style="italic")
 ax.set_title("“两条线”同步推进的教学设计路线", fontsize=12.5, fontweight="bold", pad=4)
-save(fig, "图5_两条线教学设计路线图.png")
+save(fig, "图7_两条线教学设计路线图.png")
