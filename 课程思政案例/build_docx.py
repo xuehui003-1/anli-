@@ -282,7 +282,8 @@ C = WD_ALIGN_PARAGRAPH.CENTER
 # 封面
 # =====================================================================
 cover_line("", line=30, before=150)
-cover_line("《管理会计实务B》", cn=XBS, size=SZ2, before=60, after=6, line=40)
+cover_line("一笔成本账，一颗为民心", cn=XBS, size=SZ2, before=60, after=6, line=40)
+cover_line("——邮政助农寄递中的成本性态分析与本量利分析", cn=XBS, size=SZ2, after=6, line=40)
 cover_line("课程思政教学案例", cn=XBS, size=SZ2, after=6, line=40)
 cover_line("", line=30, before=200)
 for line in ["所属部门：会计学院",
