@@ -4,7 +4,7 @@
       正文 三号仿宋_GB2312，首行缩进2字符，行距固定30磅；页边距 上下2.5cm、左右2.6cm；
       图片嵌入式、单倍行距、无缩进，图题仿宋_GB2312 四号加粗居中（图N ***）；表题仿宋_GB2312 四号加粗（表N ***），表内仿宋_GB2312 小四。
 用法: .venv/bin/python 课程思政案例/build_docx.py
-标记: [[...]] 黄色高亮（需替换为真实数据的示例数字）; **...** 加粗
+标记: [[...]] 黄色高亮（需替换为真实数据的示例数字）; **...** 加粗; 正文中的①—⑨ → Word 脚注（NOTE_TEXTS）
 """
 import re
 from docx import Document
@@ -14,6 +14,11 @@ from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.section import WD_SECTION
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
+from docx.opc.constants import RELATIONSHIP_TYPE as RT, CONTENT_TYPE as CT
+from docx.opc.part import Part
+from docx.opc.packuri import PackURI
+from docx.enum.style import WD_STYLE_TYPE
+from xml.sax.saxutils import escape
 
 OUT = "课程思政案例/智能化成本核算与管理课程思政教学案例（薛辉）.docx"
 FIG = "课程思政案例/图/"
@@ -46,6 +51,92 @@ st.paragraph_format.line_spacing = BODY_LINE
 st.paragraph_format.space_after = Pt(0)
 st.paragraph_format.space_before = Pt(0)
 
+# ---------- 脚注（附件1：以脚注形式对正文中的技术问题、必要情况进行注释） ----------
+CIRCLED = "①②③④⑤⑥⑦⑧⑨"
+NOTE_TEXTS = {
+    1: "地理标志产品：指产自特定地域，所具有的质量、声誉或其他特性本质上取决于该产地的自然因素和人文因素，经审核批准以地理名称命名的产品。深州蜜桃于2014年获国家地理标志产品保护（国家质检总局2014年第96号公告）。",
+    2: "分拣前置：在收寄环节提前按邮件流向进行分拣、集包，减少中转环节、缩短运输时限的作业组织方式。",
+    3: "EMS：中国邮政速递物流（Express Mail Service）品牌。",
+    4: "“极速鲜”为中国邮政速递物流的生鲜寄递服务品牌，“冀邮礼”为河北邮政农产品线上销售平台。",
+    5: "邮乐网：中国邮政旗下的电子商务平台。",
+    6: "成本性态：又称成本习性，指成本总额与业务量之间的依存关系，据此可将成本划分为固定成本、变动成本和混合成本。",
+    7: "高低点法：以一定时期内最高业务量与最低业务量的成本差额，除以业务量差额，求得单位变动成本，进而分解混合成本的方法。",
+    8: "客货邮融合：指农村客运、货运、邮政快递融合发展，利用农村客运班车代运邮件快件、共用场站，实现“一车多用、一站多能”；共同配送指多个寄递企业共享末端网络和配送运力，以摊薄固定成本。",
+    9: "建制村：指依法设立村民委员会的村。",
+}
+_footnotes = []          # [(id, text)]，按正文出现顺序
+FOOTNOTE_MODE = False    # 仅第一部分“三、正文”中的①—⑨转换为脚注
+SZ_FOOT = 10.5           # 脚注 五号
+
+
+def _footnote_styles():
+    fs = doc.styles.add_style("Footnote Text", WD_STYLE_TYPE.PARAGRAPH)
+    fs.font.size = Pt(SZ_FOOT)
+    fs.font.name = EN
+    fs.element.rPr.rFonts.set(qn("w:eastAsia"), FANG)
+    fs.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+    fs.paragraph_format.space_after = Pt(0)
+    rs = doc.styles.add_style("Footnote Reference", WD_STYLE_TYPE.CHARACTER)
+    rs.font.superscript = True
+
+
+_footnote_styles()
+
+
+def add_footnote_ref(p, n):
+    fid = len(_footnotes) + 1
+    _footnotes.append((fid, NOTE_TEXTS[n]))
+    r = p.add_run()
+    set_run_font(r, size=SZ3)
+    rpr = r._element.get_or_add_rPr()
+    va = OxmlElement("w:vertAlign")
+    va.set(qn("w:val"), "superscript")
+    rpr.append(va)
+    ref = OxmlElement("w:footnoteReference")
+    ref.set(qn("w:id"), str(fid))
+    r._element.append(ref)
+
+
+def write_footnotes():
+    """生成 word/footnotes.xml 并挂到文档包；脚注编号格式设为 ①②③。"""
+    if not _footnotes:
+        return
+    W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+    sep = ('<w:footnote w:type="separator" w:id="-1"><w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:separator/></w:r></w:p></w:footnote>'
+           '<w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>')
+    items = []
+    for fid, text in _footnotes:
+        items.append(
+            f'<w:footnote w:id="{fid}"><w:p><w:pPr><w:pStyle w:val="FootnoteText"/>'
+            f'<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>'
+            f'<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr><w:footnoteRef/></w:r>'
+            f'<w:r><w:rPr><w:rFonts w:ascii="{EN}" w:hAnsi="{EN}" w:eastAsia="{FANG}" w:cs="{EN}"/>'
+            f'<w:sz w:val="{int(SZ_FOOT * 2)}"/><w:szCs w:val="{int(SZ_FOOT * 2)}"/></w:rPr>'
+            f'<w:t xml:space="preserve"> {escape(text)}</w:t></w:r></w:p></w:footnote>')
+    xml = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:footnotes xmlns:w="{W}">'
+           + sep + "".join(items) + "</w:footnotes>")
+    part = Part(PackURI("/word/footnotes.xml"), CT.WML_FOOTNOTES, xml.encode("utf-8"), doc.part.package)
+    doc.part.relate_to(part, RT.FOOTNOTES)
+    # settings.xml：<w:footnotePr> 须位于 compat/rsids 等元素之前
+    stg = doc.settings.element
+    fpr = OxmlElement("w:footnotePr")
+    nf = OxmlElement("w:numFmt")
+    nf.set(qn("w:val"), "decimalEnclosedCircle")
+    fpr.append(nf)
+    nr = OxmlElement("w:numRestart")
+    nr.set(qn("w:val"), "continuous")
+    fpr.append(nr)
+    anchor = None
+    for tag in ("w:hdrShapeDefaults", "w:footnotePr", "w:endnotePr", "w:compat", "w:docVars", "w:rsids", "w:mathPr",
+                "w:themeFontLang", "w:clrSchemeMapping", "w:shapeDefaults", "w:decimalSymbol", "w:listSeparator"):
+        anchor = stg.find(qn(tag))
+        if anchor is not None:
+            break
+    if anchor is not None:
+        anchor.addprevious(fpr)
+    else:
+        stg.append(fpr)
+
 
 # ---------- 工具函数 ----------
 def set_run_font(run, cn=FANG, size=SZ3, bold=False, highlight=None):
@@ -65,7 +156,7 @@ def set_run_font(run, cn=FANG, size=SZ3, bold=False, highlight=None):
         run.font.highlight_color = highlight
 
 
-TOKEN = re.compile(r"(\[\[|\]\]|\*\*)")
+TOKEN = re.compile(r"(\[\[|\]\]|\*\*|[①②③④⑤⑥⑦⑧⑨])")
 
 
 def add_runs(p, text, cn=FANG, size=SZ3, bold=False):
@@ -81,6 +172,9 @@ def add_runs(p, text, cn=FANG, size=SZ3, bold=False):
             b = not b
             continue
         if not seg:
+            continue
+        if FOOTNOTE_MODE and len(seg) == 1 and seg in CIRCLED:
+            add_footnote_ref(p, CIRCLED.index(seg) + 1)
             continue
         r = p.add_run(seg)
         set_run_font(r, cn=cn, size=size, bold=b, highlight=WD_COLOR_INDEX.YELLOW if hl else None)
@@ -318,6 +412,7 @@ heading("二、摘要及关键词", 1)
 body("**摘要：**本案例以中国邮政网报道的河北衡水速递物流分公司、深州市邮政分公司开展深州蜜桃寄递助农项目为主线，讲述“千年贡桃”深州蜜桃因保鲜期短、销售半径有限而长期“出村难”，邮政企业把收寄点设到田间地头，通过分拣前置、次日递、专用包装、线上助销和冰雹灾后爱心义购帮助果农增收的真实过程。案例以“成本性态分析与本量利分析”知识点为载体，引导学生用固定成本、变动成本、混合成本分解和本量利分析等工具，拆解农村寄递“单位成本高”的结构性原因，理解2025年、2026年中央一号文件“客货邮融合、共同配送、深化快递进村”等政策背后的成本逻辑，读懂“人民邮政为人民”的普遍服务担当与习近平总书记在正定提出的“半城郊型”经济思路之间一脉相承的为民初心，并以新修订《会计法》和《会计人员职业道德规范》“三坚三守”引导学生坚守成本数据真实的职业底线。")
 body("**关键词：**成本性态分析；本量利分析；农村寄递物流；邮政助农；深州蜜桃")
 
+FOOTNOTE_MODE = True
 heading("三、正文", 1)
 
 heading("（一）千年贡桃的“出村难”", 2)
@@ -346,6 +441,7 @@ body("对会计人员而言，这里出现了一本教科书上没有的“账�
 heading("（五）留给学生的决策点", 2)
 body("2018年夏天，面对雹灾后的蜜桃和并不宽裕的项目收益，衡水市邮政速递物流分公司做出的选择是：继续寄递、加大投入、帮助找销路。这是一个真实发生过的决策。今天，把这个决策放进课堂：假如你是邮政基层网点的成本核算员，月末报表显示助农寄递项目账面亏损，网点负责人要你“说明原因”，并暗示“把寄递量报高一点，好向上面争取补贴”——你会怎样算这笔账、怎样报这张表、怎样讲这个故事？本案例正是围绕这一决策点，引导学生用成本性态分析的工具去寻找答案。")
 
+FOOTNOTE_MODE = False
 heading("四、启发思考题", 1)
 body("1. 同样是寄一箱蜜桃，为什么农村揽收的单位成本高于城市？请把深州桃园收寄点的各项成本划分为固定成本、变动成本和混合成本，并说明业务量变化对单位成本的影响。")
 body("2. 衡水市邮政速递物流分公司在深州蜜桃项目中采取的“田间地头设收寄点”“分拣前置”“筛选107个次日递城市”“专用包装箱”“增加邮路频次”等措施，分别影响了哪些成本项目？请从成本性态的角度说明这些措施的降本逻辑。")
@@ -354,20 +450,7 @@ body("4. 假如网点负责人要求你在上报的助农寄递业务量或成�
 body("5. 2025年、2026年中央一号文件连续提出“推进农村客货邮融合发展”“推行共同配送”“深化快递进村”。请从成本性态和本量利分析的角度，说明这些政策为什么能够降低农村寄递的单位成本，并尝试用一张图表把你的分析“讲”给没有学过会计的人听。")
 
 heading("五、其他材料", 1)
-body("**注释：**", keep_next=True)
-notes = [
-    "① 地理标志产品：指产自特定地域，所具有的质量、声誉或其他特性本质上取决于该产地的自然因素和人文因素，经审核批准以地理名称命名的产品。深州蜜桃于2014年获国家地理标志产品保护（国家质检总局2014年第96号公告）。",
-    "② 分拣前置：在收寄环节提前按邮件流向进行分拣、集包，减少中转环节、缩短运输时限的作业组织方式。",
-    "③ EMS：中国邮政速递物流（Express Mail Service）品牌。",
-    "④ “极速鲜”为中国邮政速递物流的生鲜寄递服务品牌，“冀邮礼”为河北邮政农产品线上销售平台。",
-    "⑤ 邮乐网：中国邮政旗下的电子商务平台。",
-    "⑥ 成本性态：又称成本习性，指成本总额与业务量之间的依存关系，据此可将成本划分为固定成本、变动成本和混合成本。",
-    "⑦ 高低点法：以一定时期内最高业务量与最低业务量的成本差额，除以业务量差额，求得单位变动成本，进而分解混合成本的方法。",
-    "⑧ 客货邮融合：指农村客运、货运、邮政快递融合发展，利用农村客运班车代运邮件快件、共用场站，实现“一车多用、一站多能”；共同配送指多个寄递企业共享末端网络和配送运力，以摊薄固定成本。",
-    "⑨ 建制村：指依法设立村民委员会的村。",
-]
-for n in notes:
-    body(n, size=SZX4, line=22, space_after=0)
+body("本案例正文中的专业术语与必要情况均以脚注形式在当页注释；以下附录列出正文所依据的公开数据与教学模拟数据，供使用者核对与复用。")
 
 heading("附录1：案例涉及的公开数据一览（截至2026年12月）", 3)
 table_caption("表1 案例涉及的公开数据一览")
@@ -565,5 +648,6 @@ heading("5. 案例团队相关基础", 3)
 body("案例负责人薛辉，会计学院教师，硕士，十多年教龄，近年来主讲《智能化成本核算与管理》《管理会计实务》《管理会计综合实训》《基础会计》《财务机器人应用与开发》等课程，本案例即源于这些课程的课堂教学积累；主编教材《基础会计（非财务会计类）》，参编《智能化成本核算与管理》《公司财务报表分析》，主持编写教材《AI大模型在财务领域的应用》获国家开放大学出版社立项；主持河北省社科联、河北省文旅厅、河北省统计局、石家庄市社科联等省市级课题5项，其中河北省文旅厅课题《深州蜜桃主题文化资源与数字化文创产品研究》（2022—2024年）与本案例的地域文化素材直接相关；2026年暑期赴河北企富财税管理有限公司开展企业实践，为企业建成651篇财税法规知识库并交付6组合规分析，积累了RAG知识库在真实业务场景中的应用经验（见图11）。在数字化、智能化教学方面，获教育部2025年全国师生数字素养提升实践活动“标杆案例”（数字化与智能化赛道国家级最高奖项）、河北省教师数字素养提升实践活动二等奖、河北省人工智能教育与应用案例征集二等奖、全国高职院校创新创业教育教学典型经验案例三等奖，入选清华出版社《职业教育数智化转型案例集（2025）》；基于RAG技术的“知识库—交互链—答疑云”教学模式已在我院《基础会计》课程中先行试点并公开发表，为本案例“智核·慧备·伴学·精评”教学框架的实施提供了经过验证的技术与经验支撑。负责人每年指导十多名应届毕业生在各省（市）邮政基层网点开展毕业设计与岗位实习，熟悉邮政网点业务与岗位素质要求，能够持续获取一线素材用于案例迭代。")
 figure(FIG + "图11_负责人暑期企业实践.jpg", "图11 负责人2026年暑期企业实践（与企业人员研讨财税法规知识库建设）", width_cm=12.5)
 
+write_footnotes()
 doc.save(OUT)
 print("saved:", OUT)
