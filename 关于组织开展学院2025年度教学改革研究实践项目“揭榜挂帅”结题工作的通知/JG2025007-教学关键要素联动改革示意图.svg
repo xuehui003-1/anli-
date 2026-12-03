@@ -9,7 +9,7 @@
     <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11" fill="none" stroke="#8FA6B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <marker id="arrowTeal" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11" fill="none" stroke="#0BA89D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <style>
-      text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
+      text{font-family:"Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
       .title{font-size:42px;font-weight:750;fill:#10243A;letter-spacing:1px}
       .subtitle{font-size:19px;fill:#617486;letter-spacing:.4px}
       .tag{font-size:15px;font-weight:700;letter-spacing:1.3px}
@@ -149,7 +149,7 @@
   <text x="1302" y="461" class="mini">条过程记录</text>
   <text x="1302" y="482" class="mini">74人名册 · 10个日期</text>
   <rect x="1444" y="350" width="152" height="143" rx="17" fill="#F2F6FC"/>
-  <text x="1458" y="382" class="small bold" fill="#4676C9">财务机器人</text>
+  <text x="1458" y="373" class="mini bold" fill="#4676C9"><tspan x="1458" dy="0">财务机器人</tspan><tspan x="1458" dy="20">应用与开发</tspan></text>
   <text x="1458" y="434" font-size="43" font-weight="750" fill="#4676C9">135</text>
   <text x="1460" y="461" class="mini">条过程记录</text>
   <text x="1460" y="482" class="mini">41人名册 · 3个日期</text>
