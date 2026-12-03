@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1120" viewBox="0 0 1680 1120" role="img" aria-labelledby="title desc">
+  <title id="title">人工智能赋能教学关键要素联动改革示意图</title>
+  <desc id="desc">JG2025007项目从教学痛点出发，以双层架构支撑课前课中课后实践，形成工具运行过程记录、论文成果和可复盘的教学改革路径。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7FAFC"/><stop offset="1" stop-color="#EEF4F7"/></linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10243A"/><stop offset="1" stop-color="#1D4059"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12B6A6"/><stop offset="1" stop-color="#078E8C"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#18384E" flood-opacity="0.09"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11" fill="none" stroke="#8FA6B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arrowTeal" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11" fill="none" stroke="#0BA89D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
+      .title{font-size:42px;font-weight:750;fill:#10243A;letter-spacing:1px}
+      .subtitle{font-size:19px;fill:#617486;letter-spacing:.4px}
+      .tag{font-size:15px;font-weight:700;letter-spacing:1.3px}
+      .cardTitle{font-size:27px;font-weight:700;fill:#173249}
+      .body{font-size:19px;fill:#4D6375}
+      .small{font-size:16px;fill:#667C8B}
+      .mini{font-size:14px;fill:#728594}
+      .white{fill:#fff}
+      .bold{font-weight:700}
+      .center{text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1680" height="1120" fill="url(#bg)"/>
+  <circle cx="1570" cy="75" r="135" fill="#E5F1F1" opacity=".52"/>
+  <circle cx="1515" cy="44" r="75" fill="#D8E9F0" opacity=".44"/>
+
+  <!-- Header -->
+  <rect x="62" y="55" width="9" height="53" rx="4.5" fill="#0BA89D"/>
+  <text x="92" y="91" class="title">以人工智能赋能教学关键要素联动改革</text>
+  <text x="94" y="132" class="subtitle">JG2025007「揭榜挂帅」项目实践路径与阶段性成效</text>
+  <rect x="1430" y="77" width="185" height="42" rx="21" fill="#E6F5F3"/>
+  <text x="1522" y="104" class="tag center" fill="#078E8C">会计学院 · 教学改革</text>
+
+  <!-- Card 1: Why -->
+  <g filter="url(#shadow)"><rect x="60" y="184" width="360" height="554" rx="24" fill="#FFFFFF"/></g>
+  <rect x="60" y="184" width="360" height="9" rx="4.5" fill="#E97961"/>
+  <rect x="84" y="214" width="105" height="31" rx="15.5" fill="#FCEAE5"/>
+  <text x="136" y="235" class="tag center" fill="#C65D48">改革缘起</text>
+  <text x="84" y="291" class="cardTitle">为什么做</text>
+  <text x="84" y="332" class="small bold" fill="#C65D48">聚焦教学关键环节的真实需求</text>
+  <line x1="84" y1="351" x2="396" y2="351" stroke="#E8EDF0"/>
+  <circle cx="98" cy="390" r="7" fill="#E97961"/>
+  <text x="119" y="397" class="body">课程资源与教学环节需更好衔接</text>
+  <circle cx="98" cy="445" r="7" fill="#E97961"/>
+  <text x="119" y="452" class="body">规模化教学中的个别支持有限</text>
+  <circle cx="98" cy="500" r="7" fill="#E97961"/>
+  <text x="119" y="507" class="body">过程反馈需要沉淀并用于改进</text>
+  <rect x="84" y="552" width="312" height="146" rx="18" fill="#FFF5F1"/>
+  <text x="105" y="585" class="small bold" fill="#C65D48">改革指向</text>
+  <text x="105" y="622" class="body bold" fill="#173249">从“单点工具应用”</text>
+  <text x="105" y="654" class="body bold" fill="#173249">走向“教学要素协同”</text>
+  <text x="105" y="681" class="mini">资源 · 教师 · 学生 · 评价协同联动</text>
+
+  <!-- arrow 1 -->
+  <line x1="425" y1="457" x2="448" y2="457" stroke="#8FA6B3" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Card 2: Framework -->
+  <g filter="url(#shadow)"><rect x="460" y="184" width="360" height="554" rx="24" fill="#FFFFFF"/></g>
+  <rect x="460" y="184" width="360" height="9" rx="4.5" fill="#4E8FE8"/>
+  <rect x="484" y="214" width="105" height="31" rx="15.5" fill="#EAF1FF"/>
+  <text x="536" y="235" class="tag center" fill="#4676C9">改革框架</text>
+  <text x="484" y="291" class="cardTitle">怎么做 · 双层架构</text>
+  <text x="484" y="331" class="small bold" fill="#078E8C">技术支撑层</text>
+  <rect x="484" y="346" width="312" height="116" rx="16" fill="#F1F8F8" stroke="#DCECEA"/>
+  <rect x="500" y="362" width="135" height="37" rx="10" fill="#FFFFFF"/>
+  <circle cx="517" cy="380" r="6" fill="#0BA89D"/>
+  <text x="532" y="386" class="small bold" fill="#173249">知识库</text>
+  <rect x="645" y="362" width="135" height="37" rx="10" fill="#FFFFFF"/>
+  <circle cx="662" cy="380" r="6" fill="#4E8FE8"/>
+  <text x="677" y="386" class="small bold" fill="#173249">交互链</text>
+  <rect x="500" y="409" width="135" height="37" rx="10" fill="#FFFFFF"/>
+  <circle cx="517" cy="427" r="6" fill="#E97961"/>
+  <text x="532" y="433" class="small bold" fill="#173249">答疑云</text>
+  <rect x="645" y="409" width="135" height="37" rx="10" fill="#FFFFFF"/>
+  <circle cx="662" cy="427" r="6" fill="#F3B44B"/>
+  <text x="677" y="433" class="small bold" fill="#173249">学习境</text>
+  <line x1="640" y1="466" x2="640" y2="480" stroke="#0BA89D" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+  <rect x="484" y="485" width="312" height="56" rx="16" fill="url(#navy)"/>
+  <circle cx="512" cy="513" r="15" fill="#0BA89D"/>
+  <text x="512" y="519" class="small center bold white">AI</text>
+  <text x="541" y="508" class="small bold white">课程智能体「小智同学」</text>
+  <text x="541" y="529" class="mini" fill="#BCD0DC">连接资源、师生交互与反馈</text>
+  <text x="484" y="572" class="small bold" fill="#4676C9">教学应用层</text>
+  <rect x="484" y="588" width="312" height="78" rx="16" fill="#F2F6FC" stroke="#E0E8F3"/>
+  <rect x="498" y="602" width="68" height="48" rx="12" fill="#EAF1FF"/>
+  <text x="532" y="632" class="small center bold" fill="#4676C9">智核</text>
+  <rect x="573" y="602" width="68" height="48" rx="12" fill="#E6F5F3"/>
+  <text x="607" y="632" class="small center bold" fill="#078E8C">慧备</text>
+  <rect x="648" y="602" width="68" height="48" rx="12" fill="#FCEAE5"/>
+  <text x="682" y="632" class="small center bold" fill="#C65D48">伴学</text>
+  <rect x="723" y="602" width="59" height="48" rx="12" fill="#FFF4DB"/>
+  <text x="752" y="632" class="small center bold" fill="#A66D11">精评</text>
+  <text x="640" y="697" class="mini center">教师审核 · 专业判断 · 人机协同</text>
+
+  <!-- arrow 2 -->
+  <line x1="825" y1="457" x2="848" y2="457" stroke="#8FA6B3" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Card 3: Practice -->
+  <g filter="url(#shadow)"><rect x="860" y="184" width="360" height="554" rx="24" fill="#FFFFFF"/></g>
+  <rect x="860" y="184" width="360" height="9" rx="4.5" fill="#0BA89D"/>
+  <rect x="884" y="214" width="105" height="31" rx="15.5" fill="#E6F5F3"/>
+  <text x="936" y="235" class="tag center" fill="#078E8C">落地路径</text>
+  <text x="884" y="291" class="cardTitle">怎么实施</text>
+  <text x="884" y="331" class="small bold" fill="#078E8C">贯通课前、课中、课后</text>
+  <line x1="917" y1="390" x2="1161" y2="390" stroke="#B9DAD6" stroke-width="4"/>
+  <circle cx="925" cy="390" r="17" fill="#4E8FE8"/>
+  <text x="925" y="396" class="mini center bold white">01</text>
+  <circle cx="1038" cy="390" r="17" fill="#0BA89D"/>
+  <text x="1038" y="396" class="mini center bold white">02</text>
+  <circle cx="1151" cy="390" r="17" fill="#F3B44B"/>
+  <text x="1151" y="396" class="mini center bold white">03</text>
+  <text x="925" y="427" class="small center bold" fill="#173249">课前</text>
+  <text x="925" y="449" class="mini center">备课 · 预习</text>
+  <text x="1038" y="427" class="small center bold" fill="#173249">课中</text>
+  <text x="1038" y="449" class="mini center">任务 · 互动</text>
+  <text x="1151" y="427" class="small center bold" fill="#173249">课后</text>
+  <text x="1151" y="449" class="mini center">答疑 · 复盘</text>
+  <line x1="884" y1="473" x2="1196" y2="473" stroke="#E8EDF0"/>
+  <text x="884" y="506" class="small bold" fill="#667C8B">关键角色协同</text>
+  <rect x="884" y="525" width="312" height="42" rx="12" fill="#F4F7FA"/>
+  <circle cx="905" cy="546" r="7" fill="#4E8FE8"/>
+  <text x="923" y="552" class="small bold" fill="#173249">教师</text>
+  <text x="1002" y="552" class="small">设计 · 审核 · 引导</text>
+  <rect x="884" y="576" width="312" height="42" rx="12" fill="#F1F8F8"/>
+  <circle cx="905" cy="597" r="7" fill="#0BA89D"/>
+  <text x="923" y="603" class="small bold" fill="#173249">AI工具</text>
+  <text x="1002" y="603" class="small">支持 · 互动 · 留痕</text>
+  <rect x="884" y="627" width="312" height="42" rx="12" fill="#FFF5F1"/>
+  <circle cx="905" cy="648" r="7" fill="#E97961"/>
+  <text x="923" y="654" class="small bold" fill="#173249">学生</text>
+  <text x="1002" y="654" class="small">预习 · 参与 · 练习</text>
+  <text x="1040" y="704" class="mini center">AI辅助支持，教师保留专业判断权</text>
+
+  <!-- arrow 3 -->
+  <line x1="1225" y1="457" x2="1248" y2="457" stroke="#8FA6B3" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Card 4: Evidence and outcomes -->
+  <g filter="url(#shadow)"><rect x="1260" y="184" width="360" height="554" rx="24" fill="#FFFFFF"/></g>
+  <rect x="1260" y="184" width="360" height="9" rx="4.5" fill="#F3B44B"/>
+  <rect x="1284" y="214" width="105" height="31" rx="15.5" fill="#FFF4DB"/>
+  <text x="1336" y="235" class="tag center" fill="#A66D11">阶段成果</text>
+  <text x="1284" y="291" class="cardTitle">实践与成效</text>
+  <text x="1284" y="331" class="small bold" fill="#A66D11">工具运行过程留痕</text>
+  <rect x="1284" y="350" width="146" height="143" rx="17" fill="#F1F8F8"/>
+  <text x="1300" y="382" class="small bold" fill="#078E8C">基础会计</text>
+  <text x="1300" y="434" font-size="43" font-weight="750" fill="#078E8C">658</text>
+  <text x="1302" y="461" class="mini">条过程记录</text>
+  <text x="1302" y="482" class="mini">74人名册 · 10个日期</text>
+  <rect x="1444" y="350" width="152" height="143" rx="17" fill="#F2F6FC"/>
+  <text x="1458" y="382" class="small bold" fill="#4676C9">财务机器人</text>
+  <text x="1458" y="434" font-size="43" font-weight="750" fill="#4676C9">135</text>
+  <text x="1460" y="461" class="mini">条过程记录</text>
+  <text x="1460" y="482" class="mini">41人名册 · 3个日期</text>
+  <rect x="1284" y="512" width="312" height="1" fill="#E8EDF0"/>
+  <circle cx="1293" cy="542" r="5" fill="#0BA89D"/>
+  <text x="1310" y="548" class="small bold" fill="#173249">论文成果</text>
+  <text x="1310" y="573" class="mini">RAG教学论文正式发表</text>
+  <circle cx="1293" cy="605" r="5" fill="#4E8FE8"/>
+  <text x="1310" y="611" class="small bold" fill="#173249">校内科研登记</text>
+  <text x="1310" y="636" class="mini">登记号 LW20260081</text>
+  <rect x="1284" y="661" width="312" height="43" rx="12" fill="#FFF8E8"/>
+  <text x="1440" y="679" class="mini center bold" fill="#8F6518">过程证据支持复盘与推广</text>
+  <text x="1440" y="697" class="mini center" fill="#8F6518">不直接等同模型调用或学习成效</text>
+
+  <!-- continuous improvement band -->
+  <g filter="url(#shadow)"><rect x="60" y="776" width="1560" height="225" rx="25" fill="url(#navy)"/></g>
+  <text x="92" y="823" font-size="23" font-weight="700" fill="#FFFFFF">改革闭环与联动价值</text>
+  <text x="1585" y="822" class="mini" text-anchor="end" fill="#B8CCD7">资源协同 · 流程贯通 · 反馈迭代</text>
+  <line x1="172" y1="895" x2="1507" y2="895" stroke="#45677D" stroke-width="3" marker-end="url(#arrowTeal)"/>
+  <g>
+    <circle cx="190" cy="895" r="28" fill="#0BA89D"/><text x="190" y="902" class="small center bold white">01</text>
+    <text x="190" y="949" class="small center bold white">资源共建</text>
+    <text x="190" y="973" class="mini center" fill="#B9CDD7">课程知识有依据</text>
+    <circle cx="445" cy="895" r="28" fill="#4E8FE8"/><text x="445" y="902" class="small center bold white">02</text>
+    <text x="445" y="949" class="small center bold white">流程贯通</text>
+    <text x="445" y="973" class="mini center" fill="#B9CDD7">课前课中课后衔接</text>
+    <circle cx="700" cy="895" r="28" fill="#E97961"/><text x="700" y="902" class="small center bold white">03</text>
+    <text x="700" y="949" class="small center bold white">工具赋能</text>
+    <text x="700" y="973" class="mini center" fill="#B9CDD7">智能体与互动工具应用</text>
+    <circle cx="955" cy="895" r="28" fill="#F3B44B"/><text x="955" y="902" class="small center bold white">04</text>
+    <text x="955" y="949" class="small center bold white">过程复盘</text>
+    <text x="955" y="973" class="mini center" fill="#B9CDD7">教师审核并调整教学</text>
+    <circle cx="1210" cy="895" r="28" fill="#2C9C76"/><text x="1210" y="902" class="small center bold white">05</text>
+    <text x="1210" y="949" class="small center bold white">经验沉淀</text>
+    <text x="1210" y="973" class="mini center" fill="#B9CDD7">形成可借鉴实践路径</text>
+    <circle cx="1465" cy="895" r="28" fill="#8876D9"/><text x="1465" y="902" class="small center bold white">06</text>
+    <text x="1465" y="949" class="small center bold white">迭代推广</text>
+    <text x="1465" y="973" class="mini center" fill="#B9CDD7">结合课程特点迁移应用</text>
+  </g>
+  <text x="62" y="1050" font-size="16" fill="#627789">说明：658条、135条为AI辅助编程开发的教学网页及互动工具使用过程记录；记录条数不代表模型调用量、实际参与人数或学习效果。</text>
+  <text x="1618" y="1050" font-size="16" text-anchor="end" fill="#0BA89D" font-weight="700">JG2025007</text>
+</svg>
